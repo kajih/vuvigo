@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^24.0.14",
     "axios": "^1.10.0",
     "install": "^0.13.0",
     "tailwindcss": "^4.1.11",
