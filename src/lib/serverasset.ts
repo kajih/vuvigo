@@ -25,6 +25,16 @@ export type ComputerType = keyof typeof ObjectIcons
 
 export type ComputerType = "pc" | "chip" | "mcu" | "keyb" | "server" | "skull";
 
+// Reactive list of computers
+export type Computer = {
+  id: number
+  type: ComputerType
+  name: string
+  ip: string
+  uptime: string
+  online: boolean
+}
+
 export const iconMap: Record<ComputerType, string> = {
   chip: new URL("@/assets/chip.svg", import.meta.url).href,
   keyb: new URL("@/assets/keyb.svg", import.meta.url).href,

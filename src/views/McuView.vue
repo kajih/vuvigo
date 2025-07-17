@@ -1,24 +1,30 @@
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import ComputerCard from '../components/Mcu.vue'
-import type { ComputerType } from '../lib/serverasset.ts'
+import { onMounted, ref } from "vue";
+import ComputerCard from '@/components/Mcu.vue'
+import api from '@/lib/axios.ts'
+import { type Computer } from '@/lib/serverasset.ts'
 
-// Reactive list of computers
-type Computer = {
-  id: number
-  type: ComputerType
-  name: string
-  ip: string
-  uptime: string
-  online: boolean
-}
+const computers = ref<Computer[]>([])
 
+onMounted(async () => {
+  try {
+    const response = await api.get('/computers')
+    console.log('Svar från servern:', response.data)
+    computers.value = response.data
+
+  } catch (error) {
+    console.error('Fel vid anrop:', error)
+  }
+})
+
+/*
 const computers = ref<Computer[]>([
   { id: 1, type: 'pc', name: 'Office PC', ip: '192.168.1.10', uptime: '3d 2h', online: true },
   { id: 2, type: 'mcu', name: 'Design Mac', ip: '192.168.1.11', uptime: '12d 8h', online: true },
   { id: 3, type: 'skull', name: 'Pi Node', ip: '192.168.1.42', uptime: '99d 22h', online: true }
 ])
+ */
 
 function shutdownComputer(id: number) {
   const target = computers.value.find(c => c.id === id)
