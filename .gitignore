@@ -285,3 +285,5 @@ docs/_book
 test/
 
 # End of https://www.toptal.com/developers/gitignore/api/jetbrains+all,visualstudiocode,vue,node
+
+generated/

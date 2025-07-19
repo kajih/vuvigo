@@ -1,17 +1,18 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import ComputerCard from '@/components/Mcu.vue'
-import api from '@/lib/axios.ts'
-import { type Computer } from '@/lib/serverasset.ts'
+import ComputerCard from '@/components/ComputerCard.vue'
 
+import { OpenAPI, McuService, Computer} from '@@/api-client'
 const computers = ref<Computer[]>([])
+
+OpenAPI.BASE = "http://localhost:8080"
 
 onMounted(async () => {
   try {
-    const response = await api.get('/computers')
-    console.log('Svar från servern:', response.data)
-    computers.value = response.data
+    const response = await McuService.getComputers()
+    console.log('Svar från servern:', response)
+    computers.value = response
 
   } catch (error) {
     console.error('Fel vid anrop:', error)

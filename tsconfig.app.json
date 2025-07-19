@@ -6,7 +6,8 @@
     /* Module resolution for aliases */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@@/*": ["generated/*"]
     },
 
     /* Linting */
